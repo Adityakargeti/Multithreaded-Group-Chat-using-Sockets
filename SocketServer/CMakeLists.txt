@@ -6,11 +6,13 @@ set(CMAKE_C_STANDARD 99)
 
 
 find_path(TheHeaderFile socketutil.h
-        PATHS /home/masoudy/Desktop/SocketCProjects/SocketUtil)
+        PATHS ${CMAKE_SOURCE_DIR}/../SocketUtil
+              ${CMAKE_SOURCE_DIR}/SocketUtil)
 
 find_library(TheLibrary
         NAMES SocketUtil
-        PATHS /home/masoudy/Desktop/SocketCProjects/SocketUtil/cmake-build-debug)
+        PATHS ${CMAKE_SOURCE_DIR}/../SocketUtil/cmake-build-debug
+              ${CMAKE_SOURCE_DIR}/SocketUtil/cmake-build-debug)
 
 add_executable(SocketServer main.c)
 
